@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard | MediCare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <a href="index.html">
+
+                🏥 <span>MediCare</span>
+
+            </a>
+
+        </div>
+
+        <nav>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="services.html">Services</a></li>
+
+                <li><a href="departments.html">Departments</a></li>
+
+                <li><a href="doctors.html">Doctors</a></li>
+
+                <li><a href="appointment.html">Appointment</a></li>
+
+                <li><a href="contact.html">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+        <div class="user-menu">
+
+            <button id="logoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="dashboard">
+
+        <div class="dashboard-container">
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <div class="profile">
+
+                    <img src="image/user.jpg" alt="Patient">
+
+                    <h3 id="patientName">Patient Name</h3>
+
+                    <p id="patientEmail">
+
+                        patient@email.com
+
+                    </p>
+
+                </div>
+
+                <ul>
+
+                    <li class="active">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        My Profile
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        My Appointment
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                        Medical Records
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-prescription"></i>
+
+                        Prescriptions
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        Settings
+
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+            <!-- Main Content -->
+
+            <main class="dashboard-content">
+
+                <div class="welcome-card">
+
+                    <h2>
+
+                        Welcome Back 👋
+
+                    </h2>
+
+                    <p>
+
+                        Manage your health information from here.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Profile Information -->
+
+                <div class="info-card">
+
+                    <h3>
+
+                        Patient Information
+
+                    </h3>
+                    <button id="editProfileBtn" class="edit-btn">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Edit Profile
+                    </button>
+
+                    <div class="info-grid">
+
+                        <div>
+
+                            <strong>Full Name</strong>
+
+                            <p id="fullName">-</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Email</strong>
+
+                            <p id="email">-</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Phone</strong>
+
+                            <p id="phone">-</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Date of Birth</strong>
+
+                            <p id="dob">-</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Gender</strong>
+
+                            <p id="gender">-</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Blood Group</strong>
+
+                            <p id="bloodGroup">-</p>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Address</strong>
+
+                            <p id="address">-</p>
+
+                        </div>
+
+                    </div>
+                    <div id="editProfileForm" style="display:none; margin-top:20px;">
+
+                        <input type="text" id="editFullName" placeholder="Full Name">
+
+                        <input type="email" id="editEmail" placeholder="Email">
+
+                        <input type="text" id="editPhone" placeholder="Phone">
+
+                        <input type="date" id="editDob">
+
+                        <input type="text" id="editGender" placeholder="Gender">
+
+                        <input type="text" id="editBloodGroup" placeholder="Blood Group">
+
+                        <textarea id="editAddress" placeholder="Address"></textarea>
+
+                        <button id="saveProfileBtn" class="approve-btn">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </div>
+                <!-- ================= My Appointments ================= -->
+
+                <div class="info-card">
+
+                    <h3>
+
+                        📅 My Appointments
+
+                    </h3>
+
+                    <div class="table-responsive">
+
+                        <table class="appointment-table" id="appointmentTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Appointment ID</th>
+
+                                    <th>Patient</th>
+
+                                    <th>Doctor</th>
+
+                                    <th>Department</th>
+
+                                    <th>Date</th>
+
+                                    <th>Time</th>
+
+                                    <th>Status</th>
+
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>🩺 My Medical Records</h3>
+
+                    <div class="table-responsive">
+
+                        <table class="appointment-table" id="patientMedicalTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Record ID</th>
+                                    <th>Doctor</th>
+                                    <th>Date</th>
+                                    <th>Diagnosis</th>
+                                    <th>Medicine</th>
+                                    <th>Report</th>
+                                    <th>File</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>💊 My Prescriptions</h3>
+
+                    <div class="table-responsive">
+
+                        <table class="appointment-table" id="patientPrescriptionTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+                                    <th>Doctor</th>
+                                    <th>Diagnosis</th>
+                                    <th>Medicine</th>
+                                    <th>Advice</th>
+                                    <th>Date</th>
+                                    <th>File</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Dashboard Cards -->
+
+                <div class="dashboard-cards">
+
+                    <div class="dash-card">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <h3>Appointments</h3>
+
+                        <p id="appointmentCount">
+
+                            0 Upcoming
+
+                        </p>
+
+                    </div>
+
+                    <div class="dash-card">
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                        <h3>Medical Records</h3>
+
+                        <p>
+
+                            0 Reports
+
+                        </p>
+
+                    </div>
+
+                    <div class="dash-card">
+
+                        <i class="fa-solid fa-bell"></i>
+
+                        <h3>Notifications</h3>
+
+                        <p>
+
+                            No Notification
+
+                        </p>
+
+                    </div>
+
+                    <div class="dash-card">
+
+                        <i class="fa-solid fa-heart-pulse"></i>
+
+                        <h3>Health Status</h3>
+
+                        <p>
+
+                            Healthy
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

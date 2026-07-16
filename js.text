@@ -1,0 +1,41 @@
+/*==============================
+    Doctor Preview
+==============================*/
+
+doctorSelect.addEventListener("change", function () {
+
+    const selectedDoctor =
+        doctors.find(doc => doc.name === this.value);
+
+    const preview =
+        document.getElementById("doctorPreviewCard");
+
+    if (!selectedDoctor) {
+
+        preview.style.display = "none";
+
+        return;
+
+    }
+
+    preview.style.display = "flex";
+
+    document.getElementById("previewDoctorPhoto").src =
+        selectedDoctor.photo;
+
+    document.getElementById("previewDoctorName").textContent =
+        selectedDoctor.name;
+
+    document.getElementById("previewDoctorSpecialist").textContent =
+        selectedDoctor.specialist;
+
+    document.getElementById("previewDoctorDepartment").textContent =
+        selectedDoctor.department;
+
+    document.getElementById("previewDoctorEmail").textContent =
+        selectedDoctor.email;
+
+    document.getElementById("previewDoctorPhone").textContent =
+        selectedDoctor.phone;
+
+});

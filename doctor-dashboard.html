@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Dashboard | MediCare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+
+            <a href="index.html">
+
+                🏥 <span>MediCare</span>
+
+            </a>
+
+        </div>
+
+        <div class="user-menu">
+
+            <button id="doctorLogoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <section class="dashboard">
+
+        <div class="dashboard-container">
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <div class="profile">
+
+                    <img src="image/user.jpg" id="doctorProfilePhoto">
+
+                    <h3 id="doctorName">
+
+                        Doctor
+
+                    </h3>
+
+                    <p id="doctorDepartment">
+
+                        Department
+
+                    </p>
+
+                </div>
+
+                <ul>
+
+                    <li class="active">
+
+                        <i class="fa-solid fa-gauge"></i>
+
+                        Dashboard
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        My Appointments
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                        Patients
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                        Medical Records
+
+                    </li>
+
+                </ul>
+
+            </aside>
+
+            <!-- Main -->
+
+            <main class="dashboard-content">
+
+                <div class="welcome-card">
+
+                    <h2>
+
+                        Welcome Dr.
+
+                        <span id="doctorWelcomeName"></span>
+
+                        👨‍⚕️
+
+                    </h2>
+
+                    <p>
+
+                        Manage your patients and appointments.
+
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>📅 My Appointments</h3>
+
+                    <div class="table-responsive">
+
+                        <table class="appointment-table" id="doctorAppointmentTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+
+                                    <th>Patient</th>
+
+                                    <th>Email</th>
+
+                                    <th>Phone</th>
+
+                                    <th>Department</th>
+
+                                    <th>Date</th>
+
+                                    <th>Time</th>
+
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>💊 Add Prescription</h3>
+
+                    <form id="doctorPrescriptionForm">
+
+                        <div class="info-grid">
+
+                            <div>
+
+                                <label>Patient Email</label>
+
+                                <input type="email" id="prescriptionPatientEmail" required>
+
+                            </div>
+
+                            <div>
+
+                                <label>Diagnosis</label>
+
+                                <input type="text" id="prescriptionDiagnosis" required>
+
+                            </div>
+
+                            <div>
+
+                                <label>Medicine</label>
+
+                                <input type="text" id="prescriptionMedicine" required>
+
+                            </div>
+
+                            <div>
+
+                                <label>Date</label>
+
+                                <input type="date" id="prescriptionDate" required>
+
+                            </div>
+
+                        </div>
+
+                        <br>
+
+                        <label>Doctor Advice</label>
+
+                        <textarea id="prescriptionAdvice" rows="5" required></textarea>
+
+                        <br><br>
+
+                        <label>Upload Prescription (PDF)</label>
+
+                        <input type="file" id="prescriptionFile" accept=".pdf">
+
+                        <br><br>
+
+                        <button type="submit" class="approve-btn">
+
+                            Save Prescription
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>📄 My Prescriptions</h3>
+
+                    <div class="table-responsive">
+
+                        <table class="appointment-table" id="doctorPrescriptionTable">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+                                    <th>Patient Email</th>
+                                    <th>Diagnosis</th>
+                                    <th>Medicine</th>
+                                    <th>Date</th>
+                                    <th>File</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-cards">
+
+                    <div class="dash-card">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <h3>
+
+                            Today's Appointments
+
+                        </h3>
+
+                        <p id="doctorAppointmentCount">
+
+                            0
+
+                        </p>
+
+                    </div>
+
+                    <div class="dash-card">
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                        <h3>
+
+                            Patients
+
+                        </h3>
+
+                        <p id="doctorPatientCount">
+
+                            0
+
+                        </p>
+
+                    </div>
+
+                    <div class="dash-card">
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                        <h3>
+
+                            Medical Records
+
+                        </h3>
+
+                        <p id="doctorRecordCount">
+
+                            0
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

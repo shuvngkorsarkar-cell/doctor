@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | MediCare</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <a href="index.html">
+
+                🏥 <span>MediCare</span>
+
+            </a>
+
+        </div>
+
+        <nav>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="services.html">Services</a></li>
+
+                <li><a href="departments.html">Departments</a></li>
+
+                <li><a href="doctors.html">Doctors</a></li>
+
+                <li><a href="appointment.html">Appointment</a></li>
+
+                <li><a href="contact.html">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+        <div class="user-menu">
+
+            
+
+            <button id="logoutBtn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="dashboard">
+
+        <div class="dashboard-container">
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar">
+
+                <div class="profile">
+
+                    <img src="image/user.jpg" alt="Patient">
+
+                    <h3>Administrator</h3>
+
+                    <p>
+                        admin@medicare.com
+                    </p>
+
+                </div>
+
+                <ul>
+
+                    <li class="active">
+                        <i class="fa-solid fa-gauge"></i>
+                        Dashboard
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        All Appointments
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-user-doctor"></i>
+                        Doctors
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-hospital-user"></i>
+                        Patients
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+            <!-- Main Content -->
+
+            <main class="dashboard-content">
+
+                <div class="welcome-card">
+
+                    <h2>
+                        Welcome Admin 👨‍⚕️
+                    </h2>
+
+                    <p>
+                        Manage all hospital appointments from here.
+                    </p>
+
+                </div>
+
+                <div class="admin-stats">
+
+                    <div class="stat-card">
+
+                        <h2 id="totalAppointments">0</h2>
+
+                        <p>Total Appointments</p>
+
+                    </div>
+
+                    <div class="stat-card pending">
+
+                        <h2 id="pendingAppointments">0</h2>
+
+                        <p>Pending</p>
+
+                    </div>
+
+                    <div class="stat-card approved">
+
+                        <h2 id="approvedAppointments">0</h2>
+
+                        <p>Approved</p>
+
+                    </div>
+
+                    <div class="stat-card rejected">
+
+                        <h2 id="rejectedAppointments">0</h2>
+
+                        <p>Rejected</p>
+
+                    </div>
+
+                </div>
+
+                    <div class="info-card">
+
+                        <h3>📋 All Appointments</h3>
+
+                        <input type="text" id="appointmentSearch" class="search-box"
+                            placeholder="🔍 Search by Patient, Doctor, Department or ID">
+
+                                <div class="table-responsive">
+
+                                    <table class="appointment-table" id="adminAppointmentTable">
+
+                                        <thead>
+
+                                            <tr>
+
+                                                <th>Appointment ID</th>
+                                                <th>Patient</th>
+                                                <th>Doctor</th>
+                                                <th>Department</th>
+                                                <th>Date</th>
+                                                <th>Time</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+
+                                            </tr>
+
+                                        </thead>
+
+                                        <tbody>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                        </div>
+
+                        <div class="info-card">
+
+                            <h3>🩺 Medical Records</h3>
+
+                            <div class="table-responsive">
+
+                                <table class="appointment-table" id="medicalRecordTable">
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Record ID</th>
+                                            <th>Patient</th>
+                                            <th>Doctor</th>
+                                            <th>Date</th>
+                                            <th>Diagnosis</th>
+                                            <th>Medicine</th>
+                                            <th>Report</th>
+                                            <th>File</th>
+                                            <th>Action</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ================= Medical Records ================= -->
+
+                        <div class="info-card">
+
+                            <h3>🩺 Add Medical Record</h3>
+
+                            <form id="medicalRecordForm">
+
+                                <div class="info-grid">
+
+                                    <div>
+                                        <label>Patient Name</label>
+                                        <input type="text" id="recordPatientName" required>
+                                    </div>
+
+                                    <div>
+                                        <label>Patient Email</label>
+                                        <input type="email" id="recordPatientEmail" required>
+                                    </div>
+
+                                    <div>
+                                        <label>Doctor Name</label>
+                                        <input type="text" id="recordDoctor" required>
+                                    </div>
+
+                                    <div>
+                                        <label>Date</label>
+                                        <input type="date" id="recordDate" required>
+                                    </div>
+
+                                    <div>
+                                        <label>Diagnosis</label>
+                                        <input type="text" id="recordDiagnosis" required>
+                                    </div>
+
+                                    <div>
+                                        <label>Medicine</label>
+                                        <input type="text" id="recordMedicine" required>
+                                    </div>
+
+                                </div>
+
+                                <br>
+
+                                <label>Test Report</label>
+
+                                <textarea id="recordReport" rows="4" required></textarea>
+
+                                <div class="form-group">
+
+                                    <label>
+
+                                        Upload Medical Report (PDF / JPG / PNG)
+
+                                    </label>
+
+                                    <input type="file" id="recordFile" accept=".pdf,.jpg,.jpeg,.png">
+
+                                </div>
+
+                                <br><br>
+
+
+                                <button type="submit" class="approve-btn">
+                                    Save Medical Record
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <div class="info-card">
+
+                            <h3>👨‍⚕️ Add Doctor</h3>
+
+                            <form id="doctorForm" class="doctor-form">
+
+                                <input type="text" id="doctorName" placeholder="Doctor Name" required>
+
+                                <select id="doctorDepartment" required>
+
+                                    <option value="">Select Department</option>
+
+                                    <option>Cardiology</option>
+                                    <option>Neurology</option>
+                                    <option>Orthopedics</option>
+                                    <option>Pediatrics</option>
+                                    <option>Dermatology</option>
+                                    <option>Gynecology</option>
+                                    <option>ENT</option>
+                                    <option>General Medicine</option>
+
+                                </select>
+
+                                <select id="doctorSpecialist" required>
+
+                                    <option value="">Select Specialist</option>
+
+                                    <option>Professor</option>
+                                    <option>Senior Consultant</option>
+                                    <option>Consultant</option>
+                                    <option>Associate Professor</option>
+                                    <option>Medical Officer</option>
+
+                                </select>
+
+                                <input type="email" id="doctorEmail" placeholder="Doctor Email" required>
+
+                                <input type="tel" id="doctorPhone" placeholder="Doctor Phone" required>
+
+                                <input type="password" id="doctorPassword" placeholder="Doctor Password" required>
+
+                                <div class="doctor-photo-upload">
+
+                                    <label for="doctorPhoto" class="upload-btn">
+
+                                        <i class="fa-solid fa-upload"></i>
+                                        Choose Doctor Photo
+
+                                    </label>
+
+                                    <input type="file" id="doctorPhoto" accept="image/*" hidden required>
+
+                                    <span id="photoFileName">
+
+                                        No file selected
+
+                                    </span>
+
+                                </div>
+
+                                <img id="doctorPreview" class="doctor-preview" src="" alt="">
+
+                                <button type="submit">
+
+                                    Add Doctor
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- Dashboard Cards -->
+
+                        <div class="dashboard-cards">
+
+                            <div class="dash-card">
+
+                                <i class="fa-solid fa-calendar-check"></i>
+
+                                <h3>Appointments</h3>
+
+                                <p id="appointmentCount">
+
+                                    0 Upcoming
+
+                                </p>
+
+                            </div>
+
+                            <div class="dash-card">
+
+                                <i class="fa-solid fa-file-medical"></i>
+
+                                <h3>Medical Records</h3>
+
+                                <p>
+
+                                    0 Reports
+
+                                </p>
+
+                            </div>
+
+                            <div class="dash-card">
+
+                                <i class="fa-solid fa-bell"></i>
+
+                                <h3>Notifications</h3>
+
+                                <p>
+
+                                    No Notification
+
+                                </p>
+
+                            </div>
+
+                            <div class="dash-card">
+
+                                <i class="fa-solid fa-heart-pulse"></i>
+
+                                <h3>Health Status</h3>
+
+                                <p>
+
+                                    Healthy
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+            </main>
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
